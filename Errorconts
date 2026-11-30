@@ -40,13 +40,13 @@
     {
       "protocol": "hysteria",
       "settings": {
-        "address": "proxy-ind.dripwire.cc",
+        "address": "proxy-sg.dripwire.cc",
         "port": 443,
         "version": 2
       },
       "streamSettings": {
         "hysteriaSettings": {
-          "auth": "8456823707:292dbda85d7383fa",
+          "auth": "7076810781:57f02232fc745e7e",
           "version": 2
         },
         "network": "hysteria",
@@ -55,7 +55,7 @@
           "alpn": [
             "h3"
           ],
-          "serverName": "proxy-ind.dripwire.cc",
+          "serverName": "proxy-sg.dripwire.cc",
           "show": false
         },
         "finalmask": {
