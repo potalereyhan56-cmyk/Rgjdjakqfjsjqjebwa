@@ -1,5 +1,5 @@
 {
-  "remarks": "Rextron LOCKED-HWD",
+  "remarks": "Rextron LOCKED-ZAAE",
   "inbounds": [
     {
       "listen": "127.0.0.1",
@@ -46,7 +46,7 @@
       },
       "streamSettings": {
         "hysteriaSettings": {
-          "auth": "7076810781:57f02232fc745e7e",
+          "auth": "5036143654:57f02232fc745e7e",
           "version": 2
         },
         "network": "hysteria",
