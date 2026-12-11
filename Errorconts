@@ -1,52 +1,39 @@
 {
-  "remarks": "Rextron Mimatch - Connact Support",
+  "remarks": "Rextron Mimatch - Connect Support",
+  "log": {
+    "loglevel": "warning"
+  },
   "inbounds": [
     {
+      "tag": "socks-in",
       "listen": "127.0.0.1",
       "port": 10808,
       "protocol": "socks",
       "settings": {
-        "auth": "noauth",
         "udp": true
-      },
-      "sniffing": {
-        "destOverride": [
-          "http",
-          "tls",
-          "quic"
-        ],
-        "enabled": true,
-        "routeOnly": false
-      },
-      "tag": "socks"
+      }
     },
     {
+      "tag": "http-in",
       "listen": "127.0.0.1",
       "port": 10809,
       "protocol": "http",
-      "sniffing": {
-        "destOverride": [
-          "http",
-          "tls",
-          "quic"
-        ],
-        "enabled": true,
-        "routeOnly": false
-      },
-      "tag": "http"
+      "settings": {}
     }
   ],
   "outbounds": [
     {
+      "tag": "proxy",
+      "remarks": "Jason Modz Wire",
       "protocol": "hysteria",
       "settings": {
-        "address": "proxy-sg.dripwire.cc",
-        "port": 443,
+        "address": "45.128.60.220",
+        "port": 2087,
         "version": 2
       },
       "streamSettings": {
         "hysteriaSettings": {
-          "auth": "9878341840:57f02232fc745e7e",
+          "auth": "ttkcnScd3yOIdEmDT7fUsMTbpGiqs4Oq:MRDBaBnhKrEyl78WgQMvAbGfyY-7SYpPM3etloia3jA",
           "version": 2
         },
         "network": "hysteria",
@@ -55,7 +42,7 @@
           "alpn": [
             "h3"
           ],
-          "serverName": "proxy-sg.dripwire.cc",
+          "serverName": "api.jakemods.shop",
           "show": false
         },
         "finalmask": {
@@ -63,28 +50,31 @@
             "disableChromeParrot": true
           }
         }
-      },
-      "tag": "proxy"
+      }
     },
     {
+      "tag": "direct",
       "protocol": "freedom",
-      "tag": "direct"
+      "settings": {}
     }
   ],
   "routing": {
     "domainStrategy": "AsIs",
     "rules": [
       {
+        "type": "field",
         "network": "tcp",
-        "outboundTag": "proxy",
-        "port": "39000-39999"
+        "port": "39000-39999",
+        "outboundTag": "proxy"
       },
       {
+        "type": "field",
         "network": "udp",
-        "outboundTag": "proxy",
-        "port": "10000-10999"
+        "port": "10000-10999",
+        "outboundTag": "proxy"
       },
       {
+        "type": "field",
         "network": "tcp,udp",
         "outboundTag": "direct"
       }
